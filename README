@@ -1,0 +1,60 @@
+# Lar Feliz: sistema de adoção de animais
+
+Aplicação web para divulgar animais e gerenciar pedidos de adoção.
+
+## Tecnologias
+Node.js, Express, SQLite (better-sqlite3), bcrypt, express-session, HTML, CSS e JavaScript.
+
+## Como rodar
+Requisitos: Node.js (versão 20.6 ou superior) e mkcert.
+
+1. `npm install`
+2. Crie o arquivo `.env` com `SESSION_SECRET=eu-amo-gatinhos-e-cachorrinhos`
+3. Gere o certificado:
+   ```
+   mkdir certs
+   mkcert -install
+   mkcert -key-file certs/key.pem -cert-file certs/cert.pem localhost 127.0.0.1
+   ```
+4. `npm run seed`
+5. `npm start`
+6. Acesse https://localhost:3000
+
+Admin de exemplo: `admin@larfeliz.com` / `admin123` (apenas para demonstração).
+
+## Rotas
+| Método | Rota | Acesso | Status |
+|---|---|---|---|
+| POST | /api/usuarios | público | 201, 400, 409 |
+| POST | /api/sessoes | público | 200, 400, 401 |
+| GET | /api/sessoes | logado | 200, 401 |
+| DELETE | /api/sessoes | logado | 204, 401 |
+| GET | /api/animais | público | 200 |
+| GET | /api/animais/:id | público | 200, 404 |
+| POST | /api/animais | admin | 201, 400, 401, 403 |
+| PUT | /api/animais/:id | admin | 200, 400, 401, 403, 404 |
+| DELETE | /api/animais/:id | admin | 204, 401, 403, 404, 409 |
+| POST | /api/pedidos | logado | 201, 400, 401, 404, 409 |
+| GET | /api/pedidos | logado | 200, 401 |
+| PATCH | /api/pedidos/:id | admin | 200, 400, 401, 403, 404, 409 |
+
+Falhas inesperadas retornam 500.
+
+## Estrutura
+- `server.js`: HTTPS, sessão, rotas e tratamento de erros
+- `routes/`: rotas da API
+- `middlewares/`: verificação de login e de admin
+- `db/`: conexão, criação das tabelas e dados de exemplo
+- `public/`: frontend
+
+## Decisões técnicas
+- Sessão com cookie HttpOnly, Secure e SameSite=Strict: logout simples e cookie inacessível ao JavaScript.
+- Senhas com hash bcrypt.
+- Consultas com parâmetros (`?`) contra SQL injection.
+- Validação no servidor, com mensagens claras.
+- Aprovação em transação: marca o animal como adotado e recusa os outros pedidos pendentes.
+- HTTPS local com mkcert.
+
+## Limitações
+- Sessões ficam em memória e se perdem ao reiniciar o servidor.
+- Não há limite de tentativas de login.

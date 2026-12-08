@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { font-family: sans-serif; max-width: 900px; margin: auto; padding: 1rem; }
+#acesso, #animais, #pedidos {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+form, article { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; }
+label { display: block; margin-bottom: .5rem; }
+input { display: block; width: 100%; padding: .4rem; }
+button { margin: .5rem .5rem 0 0; padding: .4rem .8rem; }
+.erro { color: #b00020; }
