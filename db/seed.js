@@ -21,4 +21,4 @@ if (total === 0) {
   inserir.run('Mia', 'Gato', 1, 'Calma e carinhosa');
 }
 
-console.log('Banco criado!');
+console.log('Banco criado!'); 
