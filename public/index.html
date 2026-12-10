@@ -3,53 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lar Feliz</title>
+  <title>Lar Feliz: adoção de animais</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Lar Feliz</h1>
-    <p id="quem"></p>
-    <button id="sair" hidden>Sair</button>
+  <header class="topo">
+    <a class="marca" href="/">🐾 Lar Feliz</a>
+    <nav aria-label="Principal">
+      <span id="quem"></span>
+      <button id="sair" class="secundario" hidden>Sair</button>
+    </nav>
   </header>
+
   <p id="aviso" role="status"></p>
+
+  <section class="hero">
+    <h1>Encontre seu novo melhor amigo</h1>
+    <p>Conheça os animais que esperam por um lar e faça seu pedido de adoção.</p>
+  </section>
+
   <main>
     <section id="acesso">
       <form id="login" novalidate>
         <h2>Entrar</h2>
-        <label>Email <input name="email" type="email"></label>
-        <label>Senha <input name="senha" type="password"></label>
+        <label>Email <input name="email" type="email" autocomplete="email"></label>
+        <label>Senha <input name="senha" type="password" autocomplete="current-password"></label>
         <button>Entrar</button>
       </form>
       <form id="cadastro" novalidate>
         <h2>Criar conta</h2>
-        <label>Nome <input name="nome"></label>
-        <label>Email <input name="email" type="email"></label>
-        <label>Senha <input name="senha" type="password"></label>
+        <label>Nome <input name="nome" autocomplete="name"></label>
+        <label>Email <input name="email" type="email" autocomplete="email"></label>
+        <label>Senha (mínimo 8 caracteres) <input name="senha" type="password" autocomplete="new-password"></label>
         <button>Cadastrar</button>
       </form>
     </section>
+
     <section id="admin" hidden>
+      <h2>Painel do administrador</h2>
       <form id="animal" novalidate>
-        <h2>Cadastrar ou editar animal</h2>
         <input name="animalId" type="hidden">
         <label>Nome <input name="nome"></label>
         <label>Espécie <input name="especie"></label>
-        <label>Idade <input name="idade" type="number"></label>
+        <label>Idade <input name="idade" type="number" min="0"></label>
         <label>Descrição <input name="descricao"></label>
-        <button>Salvar</button>
-        <button type="reset">Limpar</button>
+        <div class="acoes">
+          <button>Salvar animal</button>
+          <button type="reset" class="secundario">Limpar</button>
+        </div>
       </form>
     </section>
+
     <section>
       <h2>Animais</h2>
-      <div id="animais"></div>
+      <div id="animais" class="grade"></div>
     </section>
+
     <section id="area-pedidos" hidden>
-      <h2>Pedidos</h2>
-      <div id="pedidos"></div>
+      <h2>Pedidos de adoção</h2>
+      <div id="pedidos" class="grade"></div>
     </section>
   </main>
+
+  <footer>Projeto acadêmico: Lar Feliz 🐶🐱</footer>
 </body>
 </html>

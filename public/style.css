@@ -1,12 +1,83 @@
+:root {
+  --laranja: #e07a3f;
+  --verde: #2f6f62;
+  --fundo: #fdf8f3;
+  --texto: #333;
+  --perigo: #b00020;
+}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { font-family: sans-serif; max-width: 900px; margin: auto; padding: 1rem; }
-#acesso, #animais, #pedidos {
-  display: grid; gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  margin: 0; background: var(--fundo); color: var(--texto); line-height: 1.5;
 }
-form, article { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; }
-label { display: block; margin-bottom: .5rem; }
-input { display: block; width: 100%; padding: .4rem; }
-button { margin: .5rem .5rem 0 0; padding: .4rem .8rem; }
-.erro { color: #b00020; }
+main, .hero, footer, #aviso { max-width: 960px; margin-left: auto; margin-right: auto; }
+main { padding: 0 1rem; }
+h2 { color: var(--verde); margin-top: 2rem; }
+
+/* Topo */
+.topo {
+  display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center;
+  background: var(--laranja); color: white; padding: .75rem 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+}
+.marca { color: white; font-size: 1.4rem; font-weight: bold; text-decoration: none; }
+.topo nav { display: flex; align-items: center; gap: .75rem; }
+
+/* Mensagens */
+#aviso { position: sticky; top: 0; z-index: 10; padding: 0 1rem; }
+#aviso:empty { display: none; }
+#aviso.erro, #aviso.ok { padding: .75rem 1rem; margin-top: .5rem; border-radius: 8px; font-weight: 600; }
+#aviso.erro { background: #fde8ea; color: var(--perigo); border: 1px solid var(--perigo); }
+#aviso.ok { background: #e3f4ef; color: var(--verde); border: 1px solid var(--verde); }
+
+/* Faixa de destaque (se img/banner.jpg não existir, fica só o verde) */
+.hero {
+  margin-top: 1rem; padding: 3rem 1.5rem; color: white; text-align: center; border-radius: 12px;
+  background: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)) center / cover,
+              var(--verde) url(img/banner.jpg) center / cover;
+}
+.hero h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 5vw, 2.4rem); }
+.hero p { margin: 0; font-size: 1.1rem; }
+
+/* Cartões e formulários */
+.grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+form, article { background: white; border-radius: 12px; padding: 1rem; box-shadow: 0 2px 8px rgba(0, 0, 0, .1); }
+article h3 { margin: 0 0 .25rem; }
+.detalhe { color: #777; margin: 0; }
+
+/* Entrar e criar conta, lado a lado */
+#acesso { margin-top: 1.5rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+#acesso h2 { margin-top: 0; }
+#acesso button { width: 100%; }
+
+/* Painel do administrador */
+#animal { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+#animal .acoes { align-self: end; }
+
+label { display: block; font-weight: 600; margin-bottom: .6rem; }
+input {
+  display: block; width: 100%; padding: .55rem; margin-top: .25rem; font: inherit;
+  border: 1px solid #ccc; border-radius: 6px;
+}
+input:focus, button:focus-visible, a:focus-visible { outline: 3px solid #f2b88f; outline-offset: 1px; }
+
+/* Botões */
+button, .botao {
+  display: inline-block; padding: .55rem 1rem; border: 0; border-radius: 6px; font: inherit;
+  background: var(--verde); color: white; cursor: pointer; text-decoration: none;
+}
+button:hover, .botao:hover { filter: brightness(1.15); }
+.secundario { background: #6b7280; }
+.topo .secundario { background: white; color: var(--laranja); font-weight: 600; }
+.perigo { background: var(--perigo); }
+.acoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+
+/* Selos de status */
+.selo { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 600; background: #eee; }
+.selo.pendente { background: #fff3cd; color: #8a6d00; }
+.selo.aprovado { background: #d6f0e6; color: var(--verde); }
+.selo.recusado { background: #fde8ea; color: var(--perigo); }
+
+footer { text-align: center; color: #777; padding: 2rem 1rem; }

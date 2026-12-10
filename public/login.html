@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lar Feliz: adoção de animais</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="comum.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/">🐾 Lar Feliz</a>
+    <nav aria-label="Principal">
+      <span id="quem"></span>
+      <a id="entrar" class="botao" href="login.html">Entrar / Cadastrar</a>
+      <button id="sair" class="secundario" hidden>Sair</button>
+    </nav>
+  </header>
+
+  <p id="aviso" role="status"></p>
+
+  <section class="hero">
+    <h1>Encontre seu novo melhor amigo</h1>
+    <p>Conheça os animais que esperam por um lar e faça seu pedido de adoção.</p>
+  </section>
+
+  <main>
+    <section id="admin" hidden>
+      <h2>Painel do administrador</h2>
+      <form id="animal" novalidate>
+        <input name="animalId" type="hidden">
+        <label>Nome <input name="nome"></label>
+        <label>Espécie <input name="especie"></label>
+        <label>Idade <input name="idade" type="number" min="0"></label>
+        <label>Descrição <input name="descricao"></label>
+        <div class="acoes">
+          <button>Salvar animal</button>
+          <button type="reset" class="secundario">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Animais</h2>
+      <div id="animais" class="grade"></div>
+    </section>
+
+    <section id="area-pedidos" hidden>
+      <h2>Pedidos de adoção</h2>
+      <div id="pedidos" class="grade"></div>
+    </section>
+  </main>
+
+  <footer>Projeto acadêmico: Lar Feliz 🐶🐱</footer>
+</body>
+</html>
